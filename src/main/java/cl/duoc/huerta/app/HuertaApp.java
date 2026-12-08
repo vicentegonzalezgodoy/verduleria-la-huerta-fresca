@@ -36,7 +36,10 @@ public final class HuertaApp extends Application {
         actualizar.setOnAction(e -> cargar());
         avanzar.setOnAction(e -> avanzarSeleccion());
         etiqueta.setOnAction(e -> mostrarEtiqueta());
-        tabla.getSelectionModel().selectedItemProperty().addListener((obs, antes, ahora) -> botones(ahora));
+        tabla.getSelectionModel().selectedItemProperty().addListener((obs, antes, ahora) -> {
+            mensaje.setText("");
+            botones(ahora);
+        });
         var raiz = new VBox(12,new Label("La Huerta Fresca · Inventario por lote"),tabla,
                 new HBox(10,actualizar,avanzar,etiqueta),mensaje);
         raiz.setPadding(new Insets(18));
