@@ -13,6 +13,11 @@ public record Proveedor(String rut, String nombre, String telefono, String zonaO
         zonaOrigen = zonaOrigen.strip();
     }
 
+    @Override
+    public String toString() {
+        return rut + " · " + nombre + " (" + zonaOrigen + ")";
+    }
+
     public static String normalizarRut(String entrada) {
         String rut = entrada == null ? "" : entrada.strip().toUpperCase(Locale.ROOT);
         if (!rut.matches("([0-9]{7,8}|[0-9]{1,2}([.][0-9]{3}){2})-[0-9K]"))

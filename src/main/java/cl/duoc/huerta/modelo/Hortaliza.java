@@ -21,7 +21,7 @@ public final class Hortaliza extends LoteProducto {
     public Hortaliza(String codigo, String nombre, BigDecimal peso, int precio, Proveedor proveedor,
                      Cultivo cultivo, String fecha, int vidaUtil) {
         this(codigo, nombre, peso, precio, proveedor, cultivo, fecha, vidaUtil,
-             Clock.system(ZoneId.of("America/Santiago")));
+                Clock.system(ZoneId.of("America/Santiago")));
     }
 
     public Hortaliza(String codigo, String nombre, BigDecimal peso, int precio, Proveedor proveedor,
@@ -41,8 +41,15 @@ public final class Hortaliza extends LoteProducto {
         this.reloj = reloj;
     }
 
+    public Cultivo getCultivo() { return cultivo; }
+    public LocalDate getRecepcion() { return recepcion; }
+    public int getVidaUtil() { return vidaUtil; }
     public LocalDate vencimiento() { return recepcion.plusDays(vidaUtil); }
     public long diasRestantes() { return ChronoUnit.DAYS.between(LocalDate.now(reloj), vencimiento()); }
+
+    @Override
+    public String getFechaVencimientoTexto() { return FORMATO.format(vencimiento()); }
+
     @Override
     public String condicionVenta() { return diasRestantes() <= 0 ? "VENCIDO" : super.condicionVenta(); }
 

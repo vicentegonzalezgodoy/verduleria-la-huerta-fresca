@@ -31,7 +31,10 @@ public abstract class LoteProducto implements VerificableCalidad {
     public Proveedor getProveedor() { return proveedor; }
     public EstadoLote getEstado() { return estado; }
     public BigDecimal getPesoInicialKg() { return pesoInicialKg; }
+    public int getPrecioKg() { return precioKg; }
     public String getCodigo() { return codigo; }
+    public String getTipoTexto() { return this instanceof Fruta ? "Fruta" : "Hortaliza"; }
+    public String getFechaVencimientoTexto() { return "No aplica"; }
 
     public void pasarAExhibicion() {
         if (estado != EstadoLote.RECIBIDO)
@@ -47,13 +50,27 @@ public abstract class LoteProducto implements VerificableCalidad {
 
     protected BigDecimal subtotal() { return pesoInicialKg.multiply(BigDecimal.valueOf(precioKg)); }
     protected abstract BigDecimal valorAntesDeRedondear();
+
     public long calcularValorLote() {
         return valorAntesDeRedondear().setScale(0, RoundingMode.HALF_UP).longValueExact();
     }
+
+    public long calcularValorLote(double porcentajeDescuento) {
+        if (porcentajeDescuento < 0 || porcentajeDescuento > 100)
+            throw new ValidacionNegocioException("El porcentaje de descuento debe estar entre 0 y 100.");
+        BigDecimal factor = BigDecimal.ONE.subtract(
+                BigDecimal.valueOf(porcentajeDescuento).divide(BigDecimal.valueOf(100), 4, RoundingMode.HALF_UP));
+        return valorAntesDeRedondear().multiply(factor).setScale(0, RoundingMode.HALF_UP).longValueExact();
+    }
+
     public String condicionVenta() {
         return estado == EstadoLote.EN_EXHIBICION ? "APTO" : "FUERA DE VENTA";
     }
+
+    @Override
     public boolean esAptoParaVenta() { return condicionVenta().equals("APTO"); }
+
+    @Override
     public String generarEtiquetaExhibicion() {
         if (!esAptoParaVenta())
             throw new ValidacionNegocioException("Etiqueta bloqueada: " + estado + " / " + condicionVenta());

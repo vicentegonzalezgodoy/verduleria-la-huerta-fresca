@@ -15,6 +15,9 @@ public final class Fruta extends LoteProducto {
         this.refrigerada = refrigerada;
     }
 
+    public Madurez getMadurez() { return madurez; }
+    public boolean isRefrigerada() { return refrigerada; }
+
     @Override
     protected BigDecimal valorAntesDeRedondear() {
         BigDecimal valor = subtotal();
