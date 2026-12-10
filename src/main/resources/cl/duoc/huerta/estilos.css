@@ -1,0 +1,97 @@
+.root {
+    -fx-font-family: "Segoe UI", Arial, sans-serif;
+    -fx-background-color: #f4f7f5;
+    -fx-font-size: 13px;
+}
+
+.header-bar {
+    -fx-background-color: #1f5c3a;
+    -fx-padding: 16 22 16 22;
+}
+
+.header-title {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.header-subtitle {
+    -fx-text-fill: #cce6d6;
+    -fx-font-size: 12px;
+}
+
+.card-panel {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 8;
+    -fx-border-color: #dce5df;
+    -fx-border-radius: 8;
+    -fx-padding: 14;
+}
+
+.section-title {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1f5c3a;
+}
+
+.btn-primary {
+    -fx-background-color: #267347;
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6;
+    -fx-padding: 7 14 7 14;
+    -fx-cursor: hand;
+}
+.btn-primary:hover {
+    -fx-background-color: #1e5c38;
+}
+
+.btn-secondary {
+    -fx-background-color: #e8f0ec;
+    -fx-text-fill: #1f5c3a;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6;
+    -fx-padding: 7 14 7 14;
+    -fx-cursor: hand;
+}
+.btn-secondary:hover {
+    -fx-background-color: #d5e4dc;
+}
+
+.btn-warning {
+    -fx-background-color: #d97706;
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6;
+    -fx-padding: 7 14 7 14;
+    -fx-cursor: hand;
+}
+.btn-warning:hover {
+    -fx-background-color: #b45309;
+}
+
+.btn-danger {
+    -fx-background-color: #c53030;
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6;
+    -fx-padding: 7 14 7 14;
+    -fx-cursor: hand;
+}
+.btn-danger:hover {
+    -fx-background-color: #9b2c2c;
+}
+
+.kpi-label {
+    -fx-font-weight: bold;
+    -fx-text-fill: #1f5c3a;
+    -fx-font-size: 13px;
+}
+
+.etiqueta-box {
+    -fx-background-color: #f8faf9;
+    -fx-border-color: #cbd5e1;
+    -fx-border-radius: 6;
+    -fx-font-family: "Consolas", "Courier New", monospace;
+    -fx-font-size: 12px;
+}

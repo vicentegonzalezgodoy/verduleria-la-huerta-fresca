@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.duoc.huerta.controlador.MainController"
+            prefWidth="1120" prefHeight="680">
+
+    <top>
+        <HBox styleClass="header-bar" alignment="CENTER_LEFT" spacing="16">
+            <VBox spacing="2" HBox.hgrow="ALWAYS">
+                <Label text="Verdulería La Huerta Fresca" styleClass="header-title"/>
+                <Label text="Control de Inventario Perecible, Trazabilidad de Proveedores y Exhibición"
+                       styleClass="header-subtitle"/>
+            </VBox>
+            <Button text="Recargar BD" onAction="#onRecargar" styleClass="btn-secondary"/>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="12">
+            <padding>
+                <Insets top="14" right="18" bottom="14" left="18"/>
+            </padding>
+
+            <!-- Barra de filtros y botones CRUD -->
+            <HBox styleClass="card-panel" spacing="10" alignment="CENTER_LEFT">
+                <TextField fx:id="txtBuscar" promptText="Buscar por código, producto o proveedor..."
+                           prefWidth="260"/>
+                <ComboBox fx:id="cbFiltroTipo" prefWidth="135"/>
+                <ComboBox fx:id="cbFiltroEstado" prefWidth="155"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="+ Nuevo Lote" onAction="#onNuevoLote" styleClass="btn-primary"/>
+                <Button text="Editar" onAction="#onEditarLote" styleClass="btn-secondary"/>
+                <Button text="Avanzar Estado" onAction="#onAvanzarEstado" styleClass="btn-warning"/>
+                <Button text="Eliminar" onAction="#onEliminarLote" styleClass="btn-danger"/>
+            </HBox>
+
+            <!-- Tabla principal de lotes -->
+            <TableView fx:id="tablaLotes" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colCodigo" text="Código" prefWidth="85"/>
+                    <TableColumn fx:id="colTipo" text="Tipo" prefWidth="85"/>
+                    <TableColumn fx:id="colProducto" text="Producto" prefWidth="120"/>
+                    <TableColumn fx:id="colProveedor" text="Proveedor" prefWidth="185"/>
+                    <TableColumn fx:id="colPeso" text="Peso (kg)" prefWidth="85"/>
+                    <TableColumn fx:id="colPrecio" text="Precio/kg" prefWidth="85"/>
+                    <TableColumn fx:id="colValor" text="Valor Lote" prefWidth="95"/>
+                    <TableColumn fx:id="colEstado" text="Estado" prefWidth="120"/>
+                    <TableColumn fx:id="colCondicion" text="Condición / Venta" prefWidth="210"/>
+                </columns>
+            </TableView>
+
+            <!-- Panel inferior: Etiqueta de exhibición y Simulador de descuento (sobrecarga) -->
+            <HBox spacing="12" prefHeight="145">
+                <VBox styleClass="card-panel" spacing="8" HBox.hgrow="ALWAYS">
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <Label text="Etiqueta de Exhibición del Lote Seleccionado" styleClass="section-title"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button text="Generar Etiqueta" onAction="#onGenerarEtiqueta" styleClass="btn-secondary"/>
+                    </HBox>
+                    <TextArea fx:id="txtEtiqueta" editable="false" wrapText="true"
+                              promptText="Seleccione un lote en exhibición para emitir su etiqueta..."
+                              styleClass="etiqueta-box" VBox.vgrow="ALWAYS"/>
+                </VBox>
+
+                <VBox styleClass="card-panel" spacing="8" prefWidth="350">
+                    <Label text="Simulador de Descuento Promocional" styleClass="section-title"/>
+                    <HBox spacing="8" alignment="CENTER_LEFT">
+                        <Label text="Descuento (%):"/>
+                        <TextField fx:id="txtDescuento" promptText="Ej: 15" prefWidth="80"/>
+                        <Button text="Calcular" onAction="#onSimularDescuento" styleClass="btn-primary"/>
+                    </HBox>
+                    <Label fx:id="lblResultadoDescuento"
+                           text="Seleccione un lote y aplique un % de rebaja."
+                           wrapText="true"/>
+                </VBox>
+            </HBox>
+        </VBox>
+    </center>
+
+    <bottom>
+        <HBox styleClass="card-panel" spacing="24" alignment="CENTER_LEFT">
+            <padding>
+                <Insets top="10" right="18" bottom="10" left="18"/>
+            </padding>
+            <Label fx:id="lblTotalLotes" text="Lotes visibles: 0" styleClass="kpi-label"/>
+            <Label fx:id="lblLotesAptos" text="Aptos para venta: 0" styleClass="kpi-label"/>
+            <Label fx:id="lblValorTotal" text="Valorización total: $0" styleClass="kpi-label"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.duoc.huerta.controlador.FormularioLoteController"
+      spacing="12" prefWidth="490">
+    <padding>
+        <Insets top="18" right="22" bottom="18" left="22"/>
+    </padding>
+
+    <Label fx:id="lblTituloFormulario" text="Registrar Nuevo Lote" styleClass="section-title"/>
+
+    <GridPane hgap="12" vgap="10">
+        <columnConstraints>
+            <ColumnConstraints prefWidth="150"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+
+        <Label text="Código Lote:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtCodigo" promptText="Ej: LOT-004" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <Label text="Tipo Producto:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cbTipo" maxWidth="Infinity" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label text="Nombre Producto:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtProducto" promptText="Ej: Manzana Fuji / Tomate" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+        <Label text="Peso Inicial (kg):" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtPeso" promptText="Ej: 12.5" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+        <Label text="Precio por kg ($):" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtPrecio" promptText="Ej: 1200" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+        <!-- Campos específicos de FRUTA -->
+        <Label fx:id="lblMadurez" text="Estado Madurez:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cbMadurez" maxWidth="Infinity" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+        <Label fx:id="lblRefrigerada" text="Cadena de Frío:" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+        <CheckBox fx:id="chkRefrigerada" text="Lote refrigerado" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+
+        <!-- Campos específicos de HORTALIZA -->
+        <Label fx:id="lblCultivo" text="Tipo de Cultivo:" GridPane.rowIndex="7" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cbCultivo" maxWidth="Infinity" GridPane.rowIndex="7" GridPane.columnIndex="1"/>
+
+        <Label fx:id="lblFechaRecepcion" text="Fecha Recepción:" GridPane.rowIndex="8" GridPane.columnIndex="0"/>
+        <DatePicker fx:id="dpFechaRecepcion" maxWidth="Infinity" GridPane.rowIndex="8" GridPane.columnIndex="1"/>
+
+        <Label fx:id="lblVidaUtil" text="Días Vida Útil:" GridPane.rowIndex="9" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtVidaUtil" promptText="Ej: 10" GridPane.rowIndex="9" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <Separator/>
+
+    <Label text="Datos del Proveedor" styleClass="section-title"/>
+    <CheckBox fx:id="chkNuevoProveedor" text="Ingresar proveedor nuevo (no listado)"/>
+
+    <ComboBox fx:id="cbProveedor" maxWidth="Infinity" promptText="Seleccione un proveedor registrado..."/>
+
+    <GridPane fx:id="gridNuevoProveedor" hgap="12" vgap="8">
+        <columnConstraints>
+            <ColumnConstraints prefWidth="150"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+
+        <Label text="RUT Proveedor:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtRutProveedor" promptText="Ej: 76543210-K" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <Label text="Razón Social / Nombre:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtNombreProveedor" promptText="Ej: Agrícola Valle Verde" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label text="Teléfono:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtTelefonoProveedor" promptText="Ej: +56912345678" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+        <Label text="Zona de Origen:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtZonaProveedor" promptText="Ej: Quillota" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button text="Cancelar" onAction="#onCancelar" styleClass="btn-secondary"/>
+        <Button text="Guardar Lote" onAction="#onGuardar" styleClass="btn-primary"/>
+    </HBox>
+</VBox>
