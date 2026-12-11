@@ -167,7 +167,7 @@ public class MainController {
             modal.showAndWait();
 
             if (ctrl.isGuardadoExitoso()) {
-                actualizarKpis();
+                onRecargar();
             }
         } catch (IOException e) {
             mostrarAlerta(Alert.AlertType.ERROR, "Error de interfaz", "No se pudo abrir el formulario: " + e.getMessage());
