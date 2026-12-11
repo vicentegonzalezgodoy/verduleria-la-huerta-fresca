@@ -105,6 +105,20 @@ public class FormularioLoteController {
     private void actualizarCamposPorTipo() {
         boolean esFruta = "FRUTA".equals(cbTipo.getValue());
 
+        cbMadurez.setDisable(!esFruta);
+        chkRefrigerada.setDisable(!esFruta);
+        cbCultivo.setDisable(esFruta);
+        dpFechaRecepcion.setDisable(esFruta);
+        txtVidaUtil.setDisable(esFruta);
+        if (esFruta) {
+            cbCultivo.setValue(null);
+            dpFechaRecepcion.setValue(null);
+            txtVidaUtil.clear();
+        } else {
+            cbMadurez.setValue(null);
+            chkRefrigerada.setSelected(false);
+        }
+
         lblMadurez.setVisible(esFruta);
         lblMadurez.setManaged(esFruta);
         cbMadurez.setVisible(esFruta);
@@ -158,14 +172,7 @@ public class FormularioLoteController {
                         cbCultivo.getValue(), fechaTexto, vidaUtil);
             }
 
-            if (loteEnEdicion == null) {
-                repository.registrar(lote);
-            } else {
-                if (loteEnEdicion.getEstado() != EstadoLote.RECIBIDO) lote.pasarAExhibicion();
-                if (loteEnEdicion.getEstado() == EstadoLote.AGOTADO) lote.marcarAgotado(true);
-                repository.actualizar(lote);
-            }
-
+            repository.guardar(lote, loteEnEdicion == null, chkNuevoProveedor.isSelected());
             guardadoExitoso = true;
             cerrarVentana();
         } catch (NumberFormatException e) {
