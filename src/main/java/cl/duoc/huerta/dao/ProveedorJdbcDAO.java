@@ -2,6 +2,7 @@ package cl.duoc.huerta.dao;
 
 import cl.duoc.huerta.conexion.ConexionBD;
 import cl.duoc.huerta.modelo.Proveedor;
+import cl.duoc.huerta.modelo.ValidacionNegocioException;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
@@ -49,28 +50,32 @@ public final class ProveedorJdbcDAO implements ProveedorDAO {
     }
 
     @Override
-    public int obtenerOInsertar(Proveedor p) throws SQLException {
-        String buscarSql = "SELECT id FROM proveedor WHERE rut = ?";
-        try (var cn = ConexionBD.conectar()) {
-            try (var psBuscar = cn.prepareStatement(buscarSql)) {
-                psBuscar.setString(1, p.rut());
-                try (var rs = psBuscar.executeQuery()) {
-                    if (rs.next()) return rs.getInt("id");
+    public int resolverId(Connection cn, Proveedor proveedor, boolean nuevo) throws SQLException {
+        if (!nuevo) {
+            try (var ps = cn.prepareStatement("SELECT id FROM proveedor WHERE rut = ?")) {
+                ps.setString(1, proveedor.rut());
+                try (var filas = ps.executeQuery()) {
+                    if (filas.next()) return filas.getInt("id");
                 }
             }
-            String insertarSql = "INSERT INTO proveedor (rut, nombre, telefono, zona_origen) VALUES (?, ?, ?, ?)";
-            try (var psIns = cn.prepareStatement(insertarSql, Statement.RETURN_GENERATED_KEYS)) {
-                psIns.setString(1, p.rut());
-                psIns.setString(2, p.nombre());
-                psIns.setString(3, p.telefono());
-                psIns.setString(4, p.zonaOrigen());
-                if (psIns.executeUpdate() != 1) {
-                    throw new SQLException("No se pudo registrar el proveedor.");
-                }
-                try (var keys = psIns.getGeneratedKeys()) {
-                    if (keys.next()) return keys.getInt(1);
-                }
+            throw new SQLException("El proveedor seleccionado ya no existe. Recargue la lista.");
+        }
+
+        String sql = "INSERT INTO proveedor (rut, nombre, telefono, zona_origen) VALUES (?, ?, ?, ?)";
+        try (var ps = cn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+            ps.setString(1, proveedor.rut());
+            ps.setString(2, proveedor.nombre());
+            ps.setString(3, proveedor.telefono());
+            ps.setString(4, proveedor.zonaOrigen());
+            ps.executeUpdate();
+            try (var claves = ps.getGeneratedKeys()) {
+                if (claves.next()) return claves.getInt(1);
             }
+        } catch (SQLException e) {
+            if (e.getErrorCode() == 1062) {
+                throw new ValidacionNegocioException("El RUT ya existe. Desmarque Nuevo proveedor y selecciónelo en la lista.");
+            }
+            throw e;
         }
         throw new SQLException("No se obtuvo el identificador del proveedor.");
     }
