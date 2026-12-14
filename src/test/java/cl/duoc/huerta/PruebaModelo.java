@@ -26,6 +26,19 @@ public class PruebaModelo {
         comprobar(Proveedor.normalizarRut("10000013-k").endsWith("-K"), "Verificador K");
         comprobar(Proveedor.normalizarRut("10000004-0").endsWith("-0"), "Verificador cero");
         rechaza(() -> Proveedor.normalizarRut("12.345.678-9"), "Rechaza verificador incorrecto");
+        var limon = new Fruta("LOT-007", "Limón", BigDecimal.valueOf(2), 1000,
+                PROVEEDOR, Fruta.Madurez.OPTIMA, false);
+        comprobar(limon.calcularValorLote(10) == 1800, "Descuento del 10 %");
+        comprobar(limon.calcularValorLote(0) == 2000, "Cero por ciento conserva el precio");
+        comprobar(limon.calcularValorLote(100) == 0, "Descuento total");
+        comprobar(limon.calcularValorLote() == 2000, "La simulación conserva el valor base");
+        rechaza(() -> limon.calcularValorLote(-1), "Rechaza porcentaje negativo");
+        rechaza(() -> limon.calcularValorLote(101), "Rechaza porcentaje superior a 100");
+        rechaza(() -> limon.calcularValorLote(Double.NaN), "Rechaza NaN");
+        var loteGrande = new Fruta("LOT-010", "Manzana", BigDecimal.valueOf(100), 1000,
+                PROVEEDOR, Fruta.Madurez.OPTIMA, false);
+        comprobar(loteGrande.calcularValorLote(12.345) == 87655, "Redondea solo el resultado final");
+
         var fruta = new Fruta("LOT-001","Pera",BigDecimal.TEN,1000,PROVEEDOR,Fruta.Madurez.MADURA,true);
         comprobar(fruta.calcularValorLote()==9775, "Recargo de frío seguido del descuento");
         rechaza(fruta::generarEtiquetaExhibicion, "Bloquea etiqueta de un lote recibido");

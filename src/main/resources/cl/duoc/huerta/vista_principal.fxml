@@ -26,18 +26,20 @@
                 <Insets top="14" right="18" bottom="14" left="18"/>
             </padding>
 
-            <!-- Barra de filtros y botones CRUD -->
-            <HBox styleClass="card-panel" spacing="10" alignment="CENTER_LEFT">
-                <TextField fx:id="txtBuscar" promptText="Buscar por código, producto o proveedor..."
-                           prefWidth="260"/>
-                <ComboBox fx:id="cbFiltroTipo" prefWidth="135"/>
-                <ComboBox fx:id="cbFiltroEstado" prefWidth="155"/>
-                <Region HBox.hgrow="ALWAYS"/>
-                <Button text="+ Nuevo Lote" onAction="#onNuevoLote" styleClass="btn-primary"/>
-                <Button text="Editar" onAction="#onEditarLote" styleClass="btn-secondary"/>
-                <Button text="Avanzar Estado" onAction="#onAvanzarEstado" styleClass="btn-warning"/>
-                <Button text="Eliminar" onAction="#onEliminarLote" styleClass="btn-danger"/>
-            </HBox>
+            <VBox styleClass="card-panel" spacing="10">
+                <FlowPane hgap="10" vgap="8" alignment="CENTER_LEFT">
+                    <TextField fx:id="txtBuscar" promptText="Buscar por código, producto o proveedor"
+                               prefWidth="305"/>
+                    <ComboBox fx:id="cbFiltroTipo" prefWidth="185"/>
+                    <ComboBox fx:id="cbFiltroEstado" prefWidth="205"/>
+                </FlowPane>
+                <FlowPane hgap="10" vgap="8" alignment="CENTER_LEFT">
+                    <Button text="+ Nuevo Lote" onAction="#onNuevoLote" styleClass="btn-primary"/>
+                    <Button text="Editar" onAction="#onEditarLote" styleClass="btn-secondary"/>
+                    <Button text="Avanzar Estado" onAction="#onAvanzarEstado" styleClass="btn-warning"/>
+                    <Button text="Eliminar" onAction="#onEliminarLote" styleClass="btn-danger"/>
+                </FlowPane>
+            </VBox>
 
             <!-- Tabla principal de lotes -->
             <TableView fx:id="tablaLotes" VBox.vgrow="ALWAYS">
@@ -46,7 +48,7 @@
                     <TableColumn fx:id="colTipo" text="Tipo" prefWidth="85"/>
                     <TableColumn fx:id="colProducto" text="Producto" prefWidth="120"/>
                     <TableColumn fx:id="colProveedor" text="Proveedor" prefWidth="185"/>
-                    <TableColumn fx:id="colPeso" text="Peso (kg)" prefWidth="85"/>
+                    <TableColumn fx:id="colPeso" text="Peso inicial (kg)" prefWidth="125"/>
                     <TableColumn fx:id="colPrecio" text="Precio/kg" prefWidth="85"/>
                     <TableColumn fx:id="colValor" text="Valor Lote" prefWidth="95"/>
                     <TableColumn fx:id="colEstado" text="Estado" prefWidth="120"/>

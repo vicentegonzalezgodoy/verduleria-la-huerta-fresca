@@ -35,14 +35,14 @@ public final class LoteJdbcDAO implements LoteDAO {
     }
 
     @Override
-    public boolean insertar(LoteProducto lote, int proveedorId) throws SQLException {
+    public boolean insertar(java.sql.Connection cn, LoteProducto lote, int proveedorId) throws SQLException {
         String sql = """
             INSERT INTO lote_producto
             (codigo_lote, proveedor_id, tipo, producto, peso_inicial_kg, precio_kg, estado,
              madurez, refrigerada, cultivo, fecha_recepcion, dias_vida_util)
             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """;
-        try (var cn = ConexionBD.conectar(); var ps = cn.prepareStatement(sql)) {
+        try (var ps = cn.prepareStatement(sql)) {
             ps.setString(1, lote.getCodigo());
             ps.setInt(2, proveedorId);
             ps.setString(3, lote instanceof Fruta ? "FRUTA" : "HORTALIZA");
@@ -56,22 +56,21 @@ public final class LoteJdbcDAO implements LoteDAO {
     }
 
     @Override
-    public boolean actualizar(LoteProducto lote, int proveedorId) throws SQLException {
+    public boolean actualizar(java.sql.Connection cn, LoteProducto lote, int proveedorId) throws SQLException {
         String sql = """
             UPDATE lote_producto
             SET proveedor_id = ?, tipo = ?, producto = ?, peso_inicial_kg = ?, precio_kg = ?,
-                estado = ?, madurez = ?, refrigerada = ?, cultivo = ?, fecha_recepcion = ?, dias_vida_util = ?
+                madurez = ?, refrigerada = ?, cultivo = ?, fecha_recepcion = ?, dias_vida_util = ?
             WHERE codigo_lote = ?
             """;
-        try (var cn = ConexionBD.conectar(); var ps = cn.prepareStatement(sql)) {
+        try (var ps = cn.prepareStatement(sql)) {
             ps.setInt(1, proveedorId);
             ps.setString(2, lote instanceof Fruta ? "FRUTA" : "HORTALIZA");
             ps.setString(3, lote.getProducto());
             ps.setBigDecimal(4, lote.getPesoInicialKg());
             ps.setInt(5, lote.getPrecioKg());
-            ps.setString(6, lote.getEstado().name());
-            asignarAtributosSubtipo(ps, lote, 7);
-            ps.setString(12, lote.getCodigo());
+            asignarAtributosSubtipo(ps, lote, 6);
+            ps.setString(11, lote.getCodigo());
             return ps.executeUpdate() == 1;
         }
     }

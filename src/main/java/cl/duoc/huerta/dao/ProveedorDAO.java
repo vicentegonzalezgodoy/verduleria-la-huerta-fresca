@@ -8,5 +8,5 @@ import java.util.Optional;
 public interface ProveedorDAO {
     List<Proveedor> listar() throws SQLException;
     Optional<Proveedor> buscarPorRut(String rut) throws SQLException;
-    int obtenerOInsertar(Proveedor proveedor) throws SQLException;
+    int resolverId(java.sql.Connection cn, Proveedor proveedor, boolean nuevo) throws SQLException;
 }

@@ -1,5 +1,6 @@
 package cl.duoc.huerta.repository;
 
+import cl.duoc.huerta.conexion.ConexionBD;
 import cl.duoc.huerta.dao.LoteDAO;
 import cl.duoc.huerta.dao.ProveedorDAO;
 import cl.duoc.huerta.dao.ProveedorJdbcDAO;
@@ -37,23 +38,29 @@ public final class LotesRepository {
         return List.copyOf(lotesObservables);
     }
 
-    public void registrar(LoteProducto lote) throws SQLException {
-        if (loteDao.existeCodigo(lote.getCodigo())) {
+    public void guardar(LoteProducto lote, boolean esAlta, boolean proveedorNuevo) throws SQLException {
+        if (esAlta && loteDao.existeCodigo(lote.getCodigo())) {
             throw new ValidacionNegocioException("El código " + lote.getCodigo() + " ya está registrado.");
         }
-        int proveedorId = proveedorDao.obtenerOInsertar(lote.getProveedor());
-        if (!loteDao.insertar(lote, proveedorId)) {
-            throw new ValidacionNegocioException("No se pudo registrar el lote en la base de datos.");
-        }
-        recargarTodo();
-    }
 
-    public void actualizar(LoteProducto loteEditado) throws SQLException {
-        int proveedorId = proveedorDao.obtenerOInsertar(loteEditado.getProveedor());
-        if (!loteDao.actualizar(loteEditado, proveedorId)) {
-            throw new ValidacionNegocioException("El lote " + loteEditado.getCodigo() + " ya no existe en la base.");
+        try (var cn = ConexionBD.conectar()) {
+            cn.setAutoCommit(false);
+            try {
+                int id = proveedorDao.resolverId(cn, lote.getProveedor(), proveedorNuevo);
+                boolean guardado = esAlta ? loteDao.insertar(cn, lote, id) : loteDao.actualizar(cn, lote, id);
+                if (!guardado) {
+                    throw new ValidacionNegocioException("No se encontró el lote para guardar los cambios.");
+                }
+                cn.commit();
+            } catch (SQLException | RuntimeException e) {
+                try {
+                    cn.rollback();
+                } catch (SQLException falloReversion) {
+                    e.addSuppressed(falloReversion);
+                }
+                throw e;
+            }
         }
-        recargarTodo();
     }
 
     public void eliminar(LoteProducto lote) throws SQLException {
