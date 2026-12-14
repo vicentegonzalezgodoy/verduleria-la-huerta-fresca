@@ -6,13 +6,17 @@ import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
+import java.time.format.ResolverStyle;
+import javafx.util.StringConverter;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
 import javafx.stage.Stage;
 
 public class FormularioLoteController {
-    private static final DateTimeFormatter FECHA = DateTimeFormatter.ofPattern("dd/MM/uuuu");
+    private static final DateTimeFormatter FECHA = DateTimeFormatter.ofPattern("dd/MM/uuuu")
+            .withResolverStyle(ResolverStyle.STRICT);
 
     @FXML private Label lblTituloFormulario;
     @FXML private TextField txtCodigo;
@@ -53,7 +57,24 @@ public class FormularioLoteController {
         if (!cbMadurez.getItems().isEmpty()) cbMadurez.setValue(cbMadurez.getItems().get(0));
         cbCultivo.getItems().setAll(Hortaliza.Cultivo.values());
         if (!cbCultivo.getItems().isEmpty()) cbCultivo.setValue(cbCultivo.getItems().get(0));
-        dpFechaRecepcion.setValue(LocalDate.now());
+        dpFechaRecepcion.setPromptText("DD/MM/AAAA");
+        dpFechaRecepcion.setConverter(new StringConverter<LocalDate>() {
+            @Override
+            public String toString(LocalDate fecha) {
+                return fecha == null ? "" : FECHA.format(fecha);
+            }
+
+            @Override
+            public LocalDate fromString(String texto) {
+                if (texto == null || texto.isBlank()) return null;
+                try {
+                    return LocalDate.parse(texto.strip(), FECHA);
+                } catch (DateTimeParseException e) {
+                    // Evita reutilizar la fecha anterior si se escribió una fecha inválida.
+                    return null;
+                }
+            }
+        });
 
         cbTipo.valueProperty().addListener((obs, ant, nuevo) -> actualizarCamposPorTipo());
         chkNuevoProveedor.selectedProperty().addListener((obs, ant, nuevo) -> actualizarModoProveedor());
@@ -113,6 +134,7 @@ public class FormularioLoteController {
         if (esFruta) {
             cbCultivo.setValue(null);
             dpFechaRecepcion.setValue(null);
+            dpFechaRecepcion.getEditor().clear();
             txtVidaUtil.clear();
         } else {
             cbMadurez.setValue(null);
@@ -163,11 +185,11 @@ public class FormularioLoteController {
                 lote = new Fruta(codigo, producto, peso, precio, proveedor,
                         cbMadurez.getValue(), chkRefrigerada.isSelected());
             } else {
-                if (dpFechaRecepcion.getValue() == null) {
-                    throw new ValidacionNegocioException("Seleccione la fecha de recepción de la hortaliza.");
+                String fechaTexto = dpFechaRecepcion.getEditor().getText().strip();
+                if (fechaTexto.isEmpty()) {
+                    throw new ValidacionNegocioException("Seleccione o escriba una fecha válida en formato DD/MM/AAAA.");
                 }
                 int vidaUtil = Integer.parseInt(txtVidaUtil.getText().trim());
-                String fechaTexto = FECHA.format(dpFechaRecepcion.getValue());
                 lote = new Hortaliza(codigo, producto, peso, precio, proveedor,
                         cbCultivo.getValue(), fechaTexto, vidaUtil);
             }
