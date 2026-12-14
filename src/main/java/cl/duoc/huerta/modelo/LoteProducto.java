@@ -56,10 +56,10 @@ public abstract class LoteProducto implements VerificableCalidad {
     }
 
     public long calcularValorLote(double porcentajeDescuento) {
-        if (porcentajeDescuento < 0 || porcentajeDescuento > 100)
+        if (!Double.isFinite(porcentajeDescuento) || porcentajeDescuento < 0 || porcentajeDescuento > 100)
             throw new ValidacionNegocioException("El porcentaje de descuento debe estar entre 0 y 100.");
         BigDecimal factor = BigDecimal.ONE.subtract(
-                BigDecimal.valueOf(porcentajeDescuento).divide(BigDecimal.valueOf(100), 4, RoundingMode.HALF_UP));
+                BigDecimal.valueOf(porcentajeDescuento).movePointLeft(2));
         return valorAntesDeRedondear().multiply(factor).setScale(0, RoundingMode.HALF_UP).longValueExact();
     }
 
