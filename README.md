@@ -26,8 +26,14 @@ Para revisar el avance, selecciona la rama `cierre-grupo04-inventario`, inicia M
 
 Cada equipo trabajó con su propia base local. Para la [prueba de concurrencia · 5 capturas](docs/avance-grupo04/Sesiones_Grupo04.zip), Vicente abrió dos instancias de `Launcher` sobre una misma base (E18 a E22). Una sesión retiró LOT-006 mientras otra tenía abierta la edición. Tras guardar el precio de $1.200/kg y recargar, ambas mostraron AGOTADO y FUERA DE VENTA. El valor del kiwi refrigerado fue 3 × ($1.200 + $150) = $4.050.
 
-### Comprobación pendiente en JavaFX
+### Fechas escritas a mano en JavaFX
 
-En el formulario de hortaliza, escribir manualmente una fecha futura, una inexistente y una válida en formato DD/MM/AAAA. Revisar los avisos y la fecha guardada al volver a abrir el lote.
+[Descargar las tres capturas de LOT-008](docs/avance-grupo04/Fechas_Grupo04.zip) · Prueba realizada el 14/12/2026.
+
+| Fecha de recepción | Resultado observado |
+|---|---|
+| 20/12/2026 | La aplicación rechazó la fecha por ser futura. |
+| 31/02/2026 | La aplicación rechazó la fecha inexistente y solicitó una fecha válida en formato DD/MM/AAAA. |
+| 14/12/2026 | Al abrir Editar, la espinaca conservó la fecha y los siete días de vida útil. La tabla mostró 5 kg a $1.000/kg y un valor de $5.000. |
 
 [Revisar los cambios de la rama antes de integrarlos](https://github.com/vicentegonzalezgodoy/verduleria-la-huerta-fresca/pull/1)
