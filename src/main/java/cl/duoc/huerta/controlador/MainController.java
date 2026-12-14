@@ -72,11 +72,18 @@ public class MainController {
 
         tablaLotes.getSelectionModel().selectedItemProperty().addListener((obs, ant, sel) -> {
             txtEtiqueta.clear();
-            lblResultadoDescuento.setText(sel == null
-                    ? "Seleccione un lote y aplique un % de rebaja."
-                    : "Lote " + sel.getCodigo() + " (" + sel.getProducto() + ") · Valor base: "
-                    + PESOS.format(sel.calcularValorLote()));
+            txtDescuento.clear();
+            mostrarValorBase(sel);
         });
+        txtDescuento.textProperty().addListener((obs, anterior, actual) ->
+                mostrarValorBase(tablaLotes.getSelectionModel().getSelectedItem()));
+    }
+
+    private void mostrarValorBase(LoteProducto lote) {
+        lblResultadoDescuento.setText(lote == null
+                ? "Seleccione un lote y aplique un % de rebaja."
+                : "Lote " + lote.getCodigo() + " (" + lote.getProducto() + ") · Valor base: "
+                + PESOS.format(lote.calcularValorLote()));
     }
 
     public void inicializarDatos(LotesRepository repository) {
