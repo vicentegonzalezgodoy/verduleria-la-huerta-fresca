@@ -45,3 +45,5 @@ Cada equipo trabajó con su propia base local. Para la [prueba de concurrencia �
 | 14/12/2026 | Al abrir Editar, la espinaca conservó la fecha y los siete días de vida útil. La tabla mostró 5 kg a $1.000/kg y un valor de $5.000. |
 
 [Historial de revisión de la rama de cierre](https://github.com/vicentegonzalezgodoy/verduleria-la-huerta-fresca/pull/1)
+
+[Revisión por indicador y preparación del ZIP](docs/Revision_Grupo04.md) · [Simulador corregido al ingresar 101 %](docs/avance-grupo04/E65_Descuento_101.webp)
